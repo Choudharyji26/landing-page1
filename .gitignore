@@ -1,0 +1,13 @@
+# Claude Code local session/tool state — not project content
+.claude/
+audit.jsonl
+.audit-key
+
+# Node
+node_modules/
+
+# Scratch / empty
+uploads-tmp/
+
+# Duplicate of outputs/hero/pramaan-hero.mp4 (same file, keep one copy)
+Video Project 11 (2).mp4

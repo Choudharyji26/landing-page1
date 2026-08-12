@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pramaan — Build software with agents. Ship it with proof.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PRAMAAN — fine-line precision rebuild
+
+   Replaces the pixel/neobrutalist prototype, which scored 10/20 on
+   an impeccable audit with Implementation Integrity at 1/4. Removed
+   wholesale, all flagged by the craft floor or the detector:
+     · 8 eyebrows above headings   (an outright ban, not a default)
+     · 8 hard zero-blur block shadows (a costume depth system)
+     · 6 elements declaring elevation twice (border AND shadow)
+     · 31 monospace labels on non-data text
+     · 3 identical icon+heading+text cards as page structure
+     · 7 decorative section numbers
+     · a two-axis grid background with no canvas under it
+     · 4 zero-offset coloured halos
+     · Fraunces and Geist, both on the overused-face list
+
+   Type is now one grotesque (Archivo) with mono reserved strictly
+   for machine-emitted values. Lines are 1px. Elevation is declared
+   once, with a real offset and blur. Motion is 180-220ms ease-out.
+   ============================================================ */
+
+:root{
+  /* surfaces — warm neutral carried over; pure white made empty
+     space read as unfinished */
+  --bg:        #f5f4f1;
+  --surface:   #fbfaf8;
+  --raised:    #ffffff;
+  --ink-plane: #16181c;
+
+  /* ink */
+  --ink:       #16181c;
+  --ink-2:     #3d4148;
+  --ink-3:     #6b7078;
+  --ink-4:     #9aa0a8;
+
+  /* hairlines — 1px, three weights of presence */
+  --line:      rgba(22,24,28,.10);
+  --line-2:    rgba(22,24,28,.16);
+  --line-3:    rgba(22,24,28,.26);
+  --line-dark: rgba(255,255,255,.12);
+
+  /* signal — status only, never decoration */
+  --accent:    #1c5f9e;
+  --accent-2:  #3d8fce;
+  --accent-bg: rgba(28,95,158,.07);
+  --ok:        #1f7a55;
+  --ok-2:      #35a877;
+  --warn:      #9a6516;
+  --warn-2:    #d19b3f;
+
+  /* elevation — declared ONCE per element. Offset + blur, never a
+     zero-offset halo, never a hard block shadow. */
+  --lift-1: 0 1px 2px rgba(22,24,28,.05), 0 1px 1px rgba(22,24,28,.03);
+  --lift-2: 0 2px 4px rgba(22,24,28,.05), 0 12px 28px -14px rgba(22,24,28,.18);
+  --lift-3: 0 4px 8px rgba(22,24,28,.06), 0 24px 48px -20px rgba(22,24,28,.22);
+
+  --sans: 'Archivo', -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --wrap: 1140px;
+  --gutter: 28px;
+  --sec: 108px;
+  --ease: cubic-bezier(.22,.8,.28,1);
+  --dur: 200ms;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink-2);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  font-weight:400;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+
+/* ---------- TYPE ----------
+   One family. Scale and weight do the work that a second face and a
+   row of small-caps labels were doing before. */
+h1,h2,h3,h4{margin:0;color:var(--ink);font-weight:600;letter-spacing:-.022em;line-height:1.1}
+h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.032em;line-height:1.04}
+h2{font-size:clamp(27px,3.1vw,40px);letter-spacing:-.026em}
+h3{font-size:clamp(18px,1.5vw,21px);letter-spacing:-.014em;line-height:1.28}
+h4{font-size:15px;font-weight:600;letter-spacing:-.008em;line-height:1.35}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+
+.lede{font-size:17px;line-height:1.62;color:var(--ink-3);max-width:68ch}
+.small{font-size:14px;line-height:1.55;color:var(--ink-3)}
+
+/* mono is for machine-emitted values ONLY — SHAs, run ids, amounts,
+   durations. Never for labels, never as a "technical" costume. */
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:-.01em}
+.num--lg{font-size:19px;letter-spacing:-.02em}
+
+.meta{font-size:12.5px;line-height:1.4;color:var(--ink-4);font-weight:500}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.sec{padding:var(--sec) 0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- CONTROLS ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:500;letter-spacing:-.008em;
+  min-height:44px;padding:0 20px;border:0;border-radius:6px;
+  background:var(--ink);color:var(--bg);cursor:pointer;
+  box-shadow:var(--lift-1);
+  transition:background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.btn:hover{background:#000;box-shadow:var(--lift-2);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--quiet{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line-2)}
+/* border already carries this element's edge — adding a shadow on
+   hover would declare elevation twice */
+.btn--quiet:hover{background:var(--surface);border-color:var(--line-3)}
+.btn--onDark{background:var(--bg);color:var(--ink)}
+.btn--onDark:hover{background:#fff}
+.btn--ghostDark{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.btn--ghostDark:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
+.btn .arw{transition:transform var(--dur) var(--ease)}
+.btn:hover .arw{transform:translateX(3px)}
+
+:where(a,button,[tabindex]):focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;
+}
+
+.link{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  font-size:14.5px;font-weight:500;color:var(--accent);
+}
+.link .arw{transition:transform var(--dur) var(--ease)}
+.link:hover .arw{transform:translateX(3px)}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(245,244,241,.82);backdrop-filter:blur(12px)}
+.nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;transition:opacity var(--dur) var(--ease)}
+.nav.is-stuck::after{opacity:1}
+.nav__in{display:flex;align-items:center;gap:8px;height:66px}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.024em;color:var(--ink)}
+.brand svg{display:block}
+.nav__links{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav__links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+  font-size:14.5px;font-weight:500;color:var(--ink-2);border-radius:6px;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.nav__links a:hover{background:rgba(22,24,28,.045);color:var(--ink)}
+.nav__cta{margin-left:10px}
+
+/* ---------- HERO ---------- */
+.hero{padding:96px 0 84px}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero__lede{margin-top:22px;font-size:18.5px;line-height:1.58;color:var(--ink-3);max-width:46ch}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero__note{margin-top:26px;display:flex;align-items:center;gap:9px}
+.pip{width:6px;height:6px;border-radius:50%;background:var(--ok-2);flex:none}
+.pip--accent{background:var(--accent-2)}
+.pip--warn{background:var(--warn-2)}
+
+/* ---------- RECEIPT (hero figure) ---------- */
+.receipt{background:var(--raised);border-radius:10px;box-shadow:var(--lift-3);overflow:hidden}
+.receipt__bar{display:flex;align-items:center;gap:9px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.receipt__body{padding:20px 18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:11px 24px;align-items:baseline}
+.kv dt{font-size:13px;color:var(--ink-4);white-space:nowrap}
+.kv dd{margin:0;font-family:var(--mono);font-size:13.5px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.stagerow{display:flex;align-items:center;gap:0;margin:18px 0 4px}
+.stagerow__i{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1}
+.stagerow__d{width:16px;height:16px;border-radius:50%;border:1px solid var(--line-3);display:grid;place-items:center;background:var(--surface);transition:background var(--dur) var(--ease), border-color var(--dur) var(--ease)}
+.stagerow__i.on .stagerow__d{background:var(--ok);border-color:var(--ok)}
+.stagerow__i.on .stagerow__d svg{opacity:1}
+.stagerow__d svg{opacity:0;transition:opacity var(--dur) var(--ease)}
+.stagerow__l{font-size:11.5px;color:var(--ink-4);font-weight:500}
+.stagerow__i.on .stagerow__l{color:var(--ink-2)}
+.stagerow__c{height:1px;background:var(--line-2);flex:1;margin-bottom:19px}
+
+/* ---------- PROOF STRIP ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip__i{padding:22px 24px 22px 0}
+.strip__i + .strip__i{padding-left:24px;border-left:1px solid var(--line)}
+.strip__t{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.strip__b{font-size:13.5px;color:var(--ink-3);margin-top:5px;line-height:1.45}
+
+/* ---------- ENTRY POINTS ----------
+   Deliberately NOT three identical icon+heading+text cards. Rows with
+   differing emphasis, separated by hairlines. The craft floor names
+   the identical-card grid as the lazy container. */
+.entry{border-top:1px solid var(--line)}
+.entry__row{
+  display:grid;grid-template-columns:200px 1fr auto;gap:40px;align-items:start;
+  padding:34px 0;border-bottom:1px solid var(--line);
+  transition:background var(--dur) var(--ease);
+}
+.entry__row:hover{background:rgba(22,24,28,.018)}
+.entry__name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.012em}
+.entry__state{display:flex;align-items:center;gap:7px;margin-top:8px}
+.entry__h{margin-bottom:8px}
+.entry__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12.5px;color:var(--ink-3);padding:4px 10px;border:1px solid var(--line);border-radius:20px}
+
+/* ---------- PANELS (product UI) ---------- */
+.panel{background:var(--ink-plane);border-radius:10px;box-shadow:var(--lift-2);overflow:hidden;color:#e9eaec}
+.panel__bar{display:flex;align-items:center;gap:9px;padding:13px 18px;border-bottom:1px solid var(--line-dark)}
+.panel__t{font-size:13px;font-weight:500;color:rgba(255,255,255,.62)}
+.panel__s{margin-left:auto;font-size:12.5px;color:rgba(255,255,255,.5)}
+.panel__body{padding:20px 18px}
+.panel .kv dt{color:rgba(255,255,255,.45)}
+.panel .kv dd{color:#fff}
+.panel .rule{background:var(--line-dark)}
+
+/* scaleX, not width — animating width thrashes layout every frame */
+.meter{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;width:100%;border-radius:2px;background:var(--ok-2);
+  transform:scaleX(0);transform-origin:left center;transition:transform 900ms var(--ease)}
+.meter i.warn{background:var(--warn-2)}
+
+/* spacing comes from the container's gap, so only the grid track
+   animates — margin-top would be another layout property */
+#woLog{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.logrow{display:grid;grid-template-rows:0fr;opacity:0;filter:blur(3px);
+  transition:grid-template-rows 380ms var(--ease), opacity 260ms ease, filter 380ms ease}
+.logrow.open{grid-template-rows:1fr;opacity:1;filter:blur(0)}
+.logrow__in{overflow:hidden;min-height:0}
+.logline{display:grid;grid-template-columns:8px 1fr auto;gap:12px;align-items:center}
+.logline .t{font-size:13.5px;color:rgba(255,255,255,.82)}
+.logline .v{font-family:var(--mono);font-size:12.5px;color:rgba(255,255,255,.45)}
+.caret{display:inline-block;width:6px;height:13px;background:var(--ok-2);vertical-align:-2px;margin-left:5px;
+  animation:caret 1.05s steps(1,end) infinite}
+@keyframes caret{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+
+.gate__row{display:grid;grid-template-columns:16px 1fr auto auto;gap:14px;align-items:center;
+  padding:11px 0;border-top:1px solid var(--line-dark);opacity:.3;transition:opacity 320ms var(--ease)}
+.gate__row:first-child{border-top:0}
+.gate__row.on{opacity:1}
+.gate__n{font-size:13.5px;color:rgba(255,255,255,.88)}
+.gate__v{font-family:var(--mono);font-size:12.5px;color:rgba(255,255,255,.62)}
+.check{width:15px;height:15px;border-radius:50%;background:var(--ok);display:grid;place-items:center;transform:scale(0)}
+.check.warn{background:var(--warn)}
+.gate__row.on .check{animation:pop 380ms var(--ease) both}
+@keyframes pop{0%{transform:scale(0)}62%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+.ledger{width:100%;border-collapse:collapse}
+.ledger th{font-size:12px;font-weight:500;color:rgba(255,255,255,.42);text-align:left;padding:0 0 11px}
+.ledger th:last-child,.ledger td:last-child{text-align:right}
+.ledger td{font-size:13.5px;color:rgba(255,255,255,.9);padding:9px 0;border-top:1px solid var(--line-dark)}
+.ledger td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ledger td.dim{color:rgba(255,255,255,.5)}
+.ledger tr.total td{border-top:1px solid rgba(255,255,255,.22);color:var(--ok-2);font-weight:500}
+
+/* ---------- LOOP MAP ----------
+   Crisp vector geometry: 1px strokes, no fills, DPR-scaled canvas.
+   Not pixel art, and not a picture — shapes a session can specify
+   exactly, which is what the craft floor permits. */
+.map{position:relative;margin-top:44px}
+.map__c{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface);
+  border:1px solid var(--line);cursor:crosshair}
+.map__cap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  margin-top:20px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;min-height:104px}
+.map__cap h3{margin-bottom:6px}
+.map__cap .lede{font-size:15px;max-width:64ch}
+.map__cap .meta{margin-bottom:9px}
+.map.is-in .map__cap h3,.map.is-in .map__cap .lede,.map.is-in .map__cap .meta{
+  animation:fade 340ms var(--ease) both}
+.map.is-in .map__cap h3{animation-delay:30ms}
+.map.is-in .map__cap .lede{animation-delay:60ms}
+@keyframes fade{from{opacity:0;transform:translateY(5px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+.map__keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.map__key{
+  min-height:44px;padding:0 14px;font-family:var(--sans);font-size:13px;font-weight:500;
+  color:var(--ink-3);background:transparent;border:1px solid var(--line);border-radius:22px;
+  cursor:pointer;transition:all var(--dur) var(--ease);
+}
+.map__key:hover{border-color:var(--line-3);color:var(--ink)}
+.map__key.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- DIGEST ---------- */
+.dwrap{position:relative;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.dgrid{display:grid;grid-template-columns:repeat(var(--cols,44),1fr);font-family:var(--mono);user-select:none}
+.dcell{aspect-ratio:1;display:grid;place-items:center;font-size:12px;color:rgba(22,24,28,.16);
+  transition:color 460ms var(--ease)}
+.dgrid.dim .dcell.hit{color:var(--ink)}
+.dlassos{position:absolute;inset:20px;pointer-events:none}
+.dlasso{position:absolute;border:1px solid var(--accent-2);border-radius:20px;opacity:0;
+  transition:opacity 420ms var(--ease)}
+.dgrid.dim ~ .dlassos .dlasso{opacity:1}
+.dlasso.w2{border-color:var(--ok-2)}
+.dlasso.w3{border-color:var(--warn-2)}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--ink-plane);color:#fff;border-radius:14px;padding:76px 56px;text-align:center}
+.cta h2{color:#fff}
+.cta .lede{color:rgba(255,255,255,.62);margin:16px auto 0;text-align:center}
+.cta__b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+/* ---------- FOOTER ---------- */
+.foot{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:var(--sec)}
+.foot__g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot h4{margin-bottom:14px;font-size:13px;font-weight:600;color:var(--ink)}
+.foot a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;color:var(--ink-3);
+  transition:color var(--dur) var(--ease)}
+.foot a:hover{color:var(--ink)}
+.foot__b{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+
+/* ---------- REVEAL ---------- */
+.rv{opacity:0}
+.play .rv{animation:rise 460ms var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;
+    transition-duration:1ms!important}
+  .rv,.dcell{opacity:1}
+  .gate__row{opacity:1}.check{transform:scale(1)}
+  .logrow{opacity:1;filter:none;grid-template-rows:1fr}
+}
+
+@media (max-width:940px){
+  :root{--sec:74px;--gutter:20px}
+  .hero__grid{grid-template-columns:1fr;gap:44px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip__i{padding:20px 0}
+  .strip__i:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+  .strip__i:nth-child(odd){border-left:0;padding-left:0}
+  .entry__row{grid-template-columns:1fr;gap:14px}
+  .foot__g{grid-template-columns:1fr 1fr}
+  .cta{padding:56px 24px}
+  .map__cap{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .nav__links{display:none}
+  .dcell{font-size:8px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="17" height="17" rx="4" stroke="currentColor"/>
+        <path d="M5 9.2l2.6 2.6L13 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      pramaan
+    </a>
+    <div class="nav__links">
+      <a href="#foundry">Foundry</a>
+      <a href="#loop">Loop</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#trust">Trust model</a>
+    </div>
+    <a class="btn nav__cta" href="#start">Start a brief <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1>Build software with agents.<br>Ship it with <em>proof.</em></h1>
+        <p class="hero__lede">Requirements, agent execution, trusted capabilities, release control and continuous maintenance in one governed system.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#start">Start with a brief <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn--quiet" href="#loop">See how it works</a>
+        </div>
+        <p class="hero__note"><span class="pip" aria-hidden="true"></span><span class="meta">Private pilot · foundation under active development</span></p>
+      </div>
+
+      <figure class="receipt" style="margin:0">
+        <div class="receipt__bar">
+          <span class="pip" aria-hidden="true"></span>
+          <span class="panel__t" style="color:var(--ink-3)">Release receipt</span>
+          <span class="panel__s" style="color:var(--ok)">Verified</span>
+        </div>
+        <div class="receipt__body">
+          <dl class="kv">
+            <dt>Run</dt><dd>PRA-042</dd>
+            <dt>Subject SHA</dt><dd style="color:var(--accent)">4f8a…9c21</dd>
+            <dt>Authority</dt><dd>bounded</dd>
+            <dt>Cost</dt><dd>$4.18 / $12.00</dd>
+          </dl>
+          <div class="stagerow" id="stagerow"></div>
+          <hr class="rule" style="margin:14px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="meta">Rollback proved</span>
+            <span class="num" style="color:var(--ok)">4.2s</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="strip">
+      <div class="strip__i"><div class="strip__t">Exact code identity</div><p class="strip__b">Every artefact addressed by digest.</p></div>
+      <div class="strip__i"><div class="strip__t">Bounded authority</div><p class="strip__b">Scope and spend declared up front.</p></div>
+      <div class="strip__i"><div class="strip__t">Immutable receipts</div><p class="strip__b">Append-only, signed, verifiable.</p></div>
+      <div class="strip__i"><div class="strip__t">Proved rollback</div><p class="strip__b">Rehearsed before the deploy.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start" class="hero__grid">
+      <h2>AI made code faster. It did not make delivery accountable.</h2>
+      <div>
+        <p class="lede">Teams still lose decisions between a brief and a pull request. Agent runs inherit too much authority. Tests prove an unknown build. Deployment ends the story before the customer outcome is known.</p>
+        <hr class="rule" style="margin:24px 0">
+        <p class="lede">Pramaan connects those pieces into a traceable lifecycle, while keeping the harness, model, cloud and application architecture replaceable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="foundry" style="padding-top:0">
+    <h2 style="max-width:18ch;margin-bottom:12px">Start at the layer you actually need.</h2>
+    <p class="lede" style="margin-bottom:44px">Foundry uses Loop. Loop can pull Capabilities. Capabilities also stand alone.</p>
+
+    <div class="entry">
+      <a class="entry__row" href="#">
+        <div>
+          <div class="entry__name">Pramaan Foundry</div>
+          <div class="entry__state"><span class="pip pip--accent" aria-hidden="true"></span><span class="meta">Managed engagement</span></div>
+        </div>
+        <div>
+          <h3 class="entry__h">Build it with us.</h3>
+          <p class="small">A managed product-delivery engagement for teams that want the whole path: requirements, journey, architecture, phased build, release and learning.</p>
+          <div class="entry__tags"><span class="tag">Human approvals</span><span class="tag">Outcome ownership</span></div>
+        </div>
+        <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+      </a>
+      <a class="entry__row" href="#loop">
+        <div>
+          <div class="entry__name">Pramaan Loop</div>
+          <div class="entry__state"><span class="pip" aria-hidden="true"></span><span class="meta">Lifecycle control</span></div>
+        </div>
+        <div>
+          <h3 class="entry__h">Build it with your team.</h3>
+          <p class="small">The governed delivery lifecycle. Loop turns an approved plan into bounded agent work, exact-SHA evidence, safe releases and observed outcomes.</p>
+          <div class="entry__tags"><span class="tag">Agent execution</span><span class="tag">Release evidence</span></div>
+        </div>
+        <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+      </a>
+      <a class="entry__row" href="#capabilities">
+        <div>
+          <div class="entry__name">Pramaan Capabilities</div>
+          <div class="entry__state"><span class="pip pip--warn" aria-hidden="true"></span><span class="meta">Primitives</span></div>
+        </div>
+        <div>
+          <h3 class="entry__h">Use the primitives.</h3>
+          <p class="small">Governed APIs, SDKs, MCP tools and generated integration surfaces, with identity, policy, metering, audit and credential custody underneath.</p>
+          <div class="entry__tags"><span class="tag">APIs + SDKs</span><span class="tag">Builder Kit</span></div>
+        </div>
+        <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="loop" style="padding-top:0">
+    <h2 style="max-width:20ch">Definition is part of the build.</h2>
+    <p class="lede" style="margin-top:14px">Every step produces a contract, decision or receipt the next step can verify. Hover a capability to see where it attaches.</p>
+
+    <div class="map" id="map">
+      <canvas class="map__c" id="mapc" width="1160" height="406" role="img"
+              aria-label="Isometric diagram of the six delivery stages and the capabilities attached to each"></canvas>
+      <div class="map__cap">
+        <div>
+          <p class="meta" id="mapMeta">Six stages</p>
+          <h3 id="mapTitle">The delivery loop</h3>
+          <p class="lede" id="mapBody">Brief to production, with a verifiable handoff at every boundary.</p>
+        </div>
+        <a class="btn btn--quiet" href="#trust">Read the spec</a>
+      </div>
+      <div class="map__keys" id="mapKeys" role="group" aria-label="Capabilities"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="capabilities" style="padding-top:0">
+    <div class="hero__grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center">
+      <div class="panel" data-seq="order">
+        <div class="panel__bar">
+          <span class="pip pip--accent" aria-hidden="true"></span>
+          <span class="panel__t">Bounded work order</span>
+          <span class="panel__s" id="woStatus" style="color:var(--ok-2)">Active</span>
+        </div>
+        <div class="panel__body">
+          <dl class="kv">
+            <dt>Order</dt><dd>WO-4471</dd>
+            <dt>Scope</dt><dd>services/billing/**</dd>
+            <dt>Providers</dt><dd>anthropic · github</dd>
+          </dl>
+          <hr class="rule" style="margin:18px 0">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div>
+              <p class="panel__t">Time</p>
+              <p class="num num--lg" style="color:#fff;margin-top:5px"><span id="woTime">0m</span> <span style="color:rgba(255,255,255,.4)">/ 45m</span></p>
+              <div class="meter"><i data-w="62"></i></div>
+            </div>
+            <div>
+              <p class="panel__t">Cost</p>
+              <p class="num num--lg" style="color:#fff;margin-top:5px"><span id="woCost">$0.00</span> <span style="color:rgba(255,255,255,.4)">/ $12.00</span></p>
+              <div class="meter"><i data-w="35"></i></div>
+            </div>
+          </div>
+          <hr class="rule" style="margin:18px 0">
+          <p class="panel__t">Activity</p>
+          <div id="woLog" style="margin-top:2px"></div>
+        </div>
+      </div>
+      <div>
+        <h2>Isolated workers, not the trust kernel.</h2>
+        <p class="lede" style="margin-top:18px">A worker checks out the exact code, runs the chosen harness and skills, proposes a patch, executes gates and returns receipts. The kernel governs authority, identity, metering and evidence — it does not write application code.</p>
+        <hr class="rule" style="margin:24px 0">
+        <p class="small">Workers run in Pramaan infrastructure or a customer-controlled environment. The protocol stays the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="trust" style="padding-top:0">
+    <h2 style="max-width:22ch">Proof is not a PDF generated at the end.</h2>
+    <p class="lede" style="margin-top:14px;margin-bottom:40px">It is the shape of the system: exact identities, append-only records, constrained effects and verifiable postconditions.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="panel" data-seq="gate">
+        <div class="panel__bar">
+          <span class="pip" aria-hidden="true"></span><span class="panel__t">Gate run · PRA-042</span>
+          <span class="panel__s" id="gateStatus">running…</span>
+        </div>
+        <div class="panel__body">
+          <div class="gate__row"><span class="check"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 4.6l1.9 1.9L7.4 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gate__n">Unit suite</span><span class="gate__v">128/128</span><span class="gate__v" style="color:rgba(255,255,255,.38)">2.1s</span></div>
+          <div class="gate__row"><span class="check"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 4.6l1.9 1.9L7.4 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gate__n">Integration</span><span class="gate__v">34/34</span><span class="gate__v" style="color:rgba(255,255,255,.38)">18.4s</span></div>
+          <div class="gate__row"><span class="check"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 4.6l1.9 1.9L7.4 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gate__n">Policy scan</span><span class="gate__v">0 findings</span><span class="gate__v" style="color:rgba(255,255,255,.38)">0.9s</span></div>
+          <div class="gate__row"><span class="check warn"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 2v3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.5" cy="6.8" r=".8" fill="#fff"/></svg></span><span class="gate__n">Perf budget</span><span class="gate__v" style="color:var(--warn-2)">+3% p95</span><span class="gate__v" style="color:rgba(255,255,255,.38)">review</span></div>
+          <div class="gate__row"><span class="check"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 4.6l1.9 1.9L7.4 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gate__n">Rollback rehearsal</span><span class="gate__v">proved</span><span class="gate__v" style="color:rgba(255,255,255,.38)">4.2s</span></div>
+        </div>
+      </div>
+
+      <div class="panel" data-seq="ledger">
+        <div class="panel__bar">
+          <span class="pip pip--accent" aria-hidden="true"></span><span class="panel__t">Run ledger</span>
+          <span class="panel__s">provider receipts</span>
+        </div>
+        <div class="panel__body">
+          <table class="ledger">
+            <thead><tr><th scope="col">Provider</th><th scope="col">Units</th><th scope="col">Amount</th></tr></thead>
+            <tbody>
+              <tr class="rv"><td class="dim">anthropic</td><td class="dim n">412k tok</td><td class="n" data-to="3.11">$0.00</td></tr>
+              <tr class="rv"><td class="dim">github actions</td><td class="dim n">6.2 min</td><td class="n" data-to="0.42">$0.00</td></tr>
+              <tr class="rv"><td class="dim">registry pull</td><td class="dim n">1.8 GB</td><td class="n" data-to="0.31">$0.00</td></tr>
+              <tr class="rv"><td class="dim">canary window</td><td class="dim n">11 min</td><td class="n" data-to="0.34">$0.00</td></tr>
+              <tr class="total rv"><td>Run PRA-042</td><td class="dim n">cap $12.00</td><td class="n" data-to="4.18">$0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3 style="margin-bottom:8px">What the receipt contains</h3>
+      <p class="lede" style="margin-bottom:28px">Postconditions a Pramaan receipt makes verifiable — fields you can check, not claims in a report.</p>
+      <div class="dwrap">
+        <div class="dgrid" id="dgrid" style="--cols:44"></div>
+        <div class="dlassos" id="dlassos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="start" style="padding-bottom:0">
+    <div class="cta">
+      <h2 style="max-width:16ch;margin:0 auto">Bring the objective. Leave with a buildable brief.</h2>
+      <p class="lede">A short structured conversation that ends in requirements, acceptance criteria and a phased plan.</p>
+      <div class="cta__b">
+        <a class="btn btn--onDark" href="#">Shape a brief <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghostDark" href="#trust">Read the trust model</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__g">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x=".5" y=".5" width="17" height="17" rx="4" stroke="currentColor"/>
+            <path d="M5 9.2l2.6 2.6L13 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          pramaan
+        </div>
+        <p class="small" style="max-width:32ch">Build with agents. Ship with proof. Keep it working.</p>
+      </div>
+      <div><h4>Products</h4><a href="#foundry">Foundry</a><br><a href="#loop">Loop</a><br><a href="#capabilities">Capabilities</a></div>
+      <div><h4>Platform</h4><a href="#loop">How it works</a><br><a href="#trust">Trust model</a><br><a href="#start">Start a brief</a></div>
+      <div><h4>Company</h4><a href="#">Privacy</a><br><a href="#">Terms</a><br><a href="#">Contact</a></div>
+    </div>
+    <div class="foot__b">
+      <span class="meta">© 2026 Pramaan</span>
+      <span class="meta">Private pilot · Singapore cell first</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms, fn) => setTimeout(fn, RM ? 0 : ms);
+
+/* ── hero stage row ─────────────────────────────────────────── */
+const STAGES = ['Define','Design','Plan','Build','Release','Learn'];
+(function stagerow(){
+  const el = document.getElementById('stagerow'); if(!el) return;
+  STAGES.forEach((s,i)=>{
+    if(i) el.insertAdjacentHTML('beforeend','<span class="stagerow__c"></span>');
+    el.insertAdjacentHTML('beforeend',
+      '<span class="stagerow__i'+(i<4?' on':'')+'"><span class="stagerow__d">'+
+      '<svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 4.6l1.9 1.9L7.4 2.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+      '</span><span class="stagerow__l">'+s+'</span></span>');
+  });
+})();
+
+/* ── counters ───────────────────────────────────────────────── */
+function countTo(el,to,dur,pre,dp){
+  if(RM){ el.textContent = pre + to.toFixed(dp); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = pre + (to*e).toFixed(dp);
+    if(p<1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ── sequences ──────────────────────────────────────────────── */
+const LOG = [
+  ['ok','checkout 4f8a…9c21','0.4s'],
+  ['ok','harness + skills loaded','1.2s'],
+  ['ok','patch proposed — 3 files','6.8s'],
+  ['run','gates executing','running'],
+  ['warn','schema change — awaiting approval','held']
+];
+function seqOrder(root){
+  const log=root.querySelector('#woLog'), time=root.querySelector('#woTime'),
+        cost=root.querySelector('#woCost'), st=root.querySelector('#woStatus');
+  root.querySelectorAll('.meter i').forEach((m,i)=>wait(320+i*90,()=>{m.style.transform='scaleX('+(m.dataset.w/100)+')'}));
+  if(cost) wait(320,()=>countTo(cost,4.18,1500,'$',2));
+  if(time) wait(320,()=>{
+    if(RM){ time.textContent='28m'; return; }
+    const t0=performance.now();
+    const f=n=>{const p=Math.min(1,(n-t0)/1300);
+      time.textContent=Math.round(28*(1-Math.pow(1-p,3)))+'m'; if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f); });
+  if(!log) return;
+  LOG.forEach(([k,t,v],i)=>wait(760+i*560,()=>{
+    const r=document.createElement('div'); r.className='logrow';
+    r.innerHTML='<div class="logrow__in"><div class="logline">'+
+      '<span class="pip'+(k==='run'?' pip--accent':k==='warn'?' pip--warn':'')+'"></span>'+
+      '<span class="t">'+t+(k==='run'?'<span class="caret"></span>':'')+'</span>'+
+      '<span class="v">'+v+'</span></div></div>';
+    log.appendChild(r);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('open')));
+    if(k==='warn'&&st){st.textContent='Held';st.style.color='var(--warn-2)';}
+  }));
+}
+function seqGate(root){
+  const rows=[...root.querySelectorAll('.gate__row')], st=root.querySelector('#gateStatus');
+  rows.forEach((r,i)=>wait(340+i*390,()=>r.classList.add('on')));
+  wait(340+rows.length*390+180,()=>{ if(st){st.textContent='4 passed · 1 review';st.style.color='var(--warn-2)';} });
+}
+function seqLedger(root){
+  root.querySelectorAll('.rv').forEach((r,i)=>r.style.setProperty('--d',(i*70)+'ms'));
+  [...root.querySelectorAll('td[data-to]')].forEach((c,i)=>
+    wait(420+i*230,()=>countTo(c,parseFloat(c.dataset.to),700,'$',2)));
+}
+const SEQ={order:seqOrder,gate:seqGate,ledger:seqLedger};
+
+/* ── digest grid ────────────────────────────────────────────── */
+function rng(seed){let s=seed>>>0;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%10000)/10000}}
+function digest(){
+  const el=document.getElementById('dgrid'); if(!el) return;
+  const COLS=44,ROWS=12,HEX='0123456789abcdef';
+  const cells=new Array(COLS*ROWS).fill(null), at=(r,c)=>r*COLS+c;
+  const words=[
+    {t:'PROVENANCE',r:1,c:3,d:'h',k:'w1'},{t:'RECEIPT',r:3,c:24,d:'h',k:'w2'},
+    {t:'ROLLBACK',r:5,c:5,d:'h',k:'w2'},{t:'EVIDENCE',r:7,c:28,d:'h',k:'w2'},
+    {t:'ENVELOPE',r:9,c:12,d:'h',k:'w3'},{t:'IDEMPOTENT',r:0,c:19,d:'v',k:'w3'},
+    {t:'ATTESTED',r:3,c:1,d:'v',k:'w1'},{t:'CANARY',r:1,c:37,d:'v',k:'w3'},
+    {t:'SUBJECT',r:5,c:41,d:'v',k:'w1'},{t:'GATE',r:8,c:33,d:'v',k:'w2'}];
+  const fits=(t,r,c,d)=>{
+    if(d==='h'?c+t.length>COLS:r+t.length>ROWS) return false;
+    for(let i=0;i<t.length;i++){const rr=d==='h'?r:r+i,cc=d==='h'?c+i:c;
+      const cur=cells[at(rr,cc)]; if(cur&&cur.ch!==t[i]) return false;}
+    return true;};
+  const placed=[];
+  for(const w of words){
+    let r=w.r,c=w.c,ok=false;
+    for(let n=0;n<40&&!ok;n++){ if(fits(w.t,r,c,w.d)){ok=true;break;}
+      if(w.d==='h'){c++;if(c+w.t.length>COLS){c=0;r=(r+1)%ROWS;}}
+      else{r++;if(r+w.t.length>ROWS){r=0;c=(c+1)%COLS;}}}
+    if(!ok) continue;
+    for(let i=0;i<w.t.length;i++){const rr=w.d==='h'?r:r+i,cc=w.d==='h'?c+i:c;
+      cells[at(rr,cc)]={ch:w.t[i],k:w.k};}
+    placed.push({...w,r,c});
+  }
+  const rand=rng(0xC0FFEE), frag=document.createDocumentFragment();
+  for(let i=0;i<COLS*ROWS;i++){
+    const d=document.createElement('div'); d.className='dcell';
+    if(cells[i]){d.textContent=cells[i].ch;d.classList.add('hit',cells[i].k);}
+    else d.textContent=HEX[Math.floor(rand()*16)];
+    frag.appendChild(d);
+  }
+  el.appendChild(frag);
+  const lay=document.getElementById('dlassos');
+  if(lay){ const cw=100/COLS, ch=100/ROWS;
+    placed.forEach(w=>{ const d=document.createElement('div');
+      d.className='dlasso '+w.k; const h=w.d==='h';
+      d.style.left=(w.c*cw)+'%'; d.style.top=(w.r*ch)+'%';
+      d.style.width=((h?w.t.length:1)*cw)+'%'; d.style.height=((h?1:w.t.length)*ch)+'%';
+      lay.appendChild(d); }); }
+  new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){el.classList.add('dim');o.unobserve(x.target)}}),
+    {threshold:.3}).observe(el);
+}
+
+/* ── LOOP MAP — crisp vector geometry ────────────────────────
+   1px strokes on a DPR-scaled canvas. No fills, no pixel grid, no
+   picture: shapes specified exactly. Hover-driven, with real
+   buttons underneath for keyboard and touch. */
+const CAPS=[
+  {t:'Requirements graph',s:0,b:'Every requirement carries an ID, an owner and an acceptance test. Nothing enters the build without one.'},
+  {t:'Journey map',s:1,b:'Journeys map to acceptance criteria, and acceptance criteria map to bounded phases of work.'},
+  {t:'Cost envelope',s:2,b:'Each phase carries a time and cost ceiling, plus an escalation rule for what happens at the edge.'},
+  {t:'Gate runner',s:3,b:'Unit, integration, policy and performance gates run against the exact SHA the plan named.'},
+  {t:'Rollback proof',s:4,b:'Rollback is rehearsed before the deploy, and the rehearsal is part of the release receipt.'},
+  {t:'Outcome ledger',s:5,b:'Production signal settles back into the run ledger, so the next plan starts from evidence.'},
+  {t:'Policy engine',s:0,b:'Scope, providers and permitted effects are declared before a worker starts, not negotiated during.'},
+  {t:'Attestation',s:2,b:'Plans, approvals and test results are signed and bound to the exact code they describe.'},
+  {t:'Artifact registry',s:3,b:'Every build lands addressed by digest, so a deploy names an artifact rather than a branch.'},
+  {t:'Provenance',s:4,b:'Each release resolves to the commit, the plan, the gates and the approvals that produced it.'}
+];
+const W=1160,H=406,SX=124,SDX=178,SY=132,SDY=-17,KW=74,KH=37;
+const stageP=i=>({x:SX+i*SDX,y:SY+i*SDY});
+/* Each capability stacks directly beneath the stage it serves, so the
+   diagram is legible before any interaction. The earlier grid-modulo
+   layout scattered them and put Outcome ledger nowhere near Learn. */
+(function layout(){
+  const perStage={};
+  CAPS.forEach(c=>{ (perStage[c.s]=perStage[c.s]||[]).push(c); });
+  Object.keys(perStage).forEach(k=>{
+    const p=stageP(+k);
+    perStage[k].forEach((c,n)=>{ c.x=p.x; c.y=p.y+124+n*70; });
+  });
+})();
+let focusI=-1, mapRAF=null;
+const CAM={x:0,y:0,z:1};
+
+function iso(ctx,x,y,w,h,stroke,fill,lw){
+  const hw=w/2, hh=h/2;
+  ctx.beginPath();
+  ctx.moveTo(x,y-hh); ctx.lineTo(x+hw,y); ctx.lineTo(x,y+hh); ctx.lineTo(x-hw,y); ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  ctx.strokeStyle=stroke; ctx.lineWidth=lw||1; ctx.stroke();
+}
+function isoBox(ctx,x,y,w,h,d,stroke,fill){
+  iso(ctx,x,y-d,w,h,stroke,fill,1.25);
+  const hw=w/2,hh=h/2;
+  ctx.beginPath();
+  ctx.moveTo(x-hw,y-d); ctx.lineTo(x-hw,y); ctx.lineTo(x,y+hh); ctx.lineTo(x,y+hh-d);
+  ctx.moveTo(x+hw,y-d); ctx.lineTo(x+hw,y); ctx.lineTo(x,y+hh);
+  ctx.strokeStyle=stroke; ctx.lineWidth=1.25; ctx.stroke();
+}
+function drawMap(){
+  const c=document.getElementById('mapc'); if(!c) return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; }
+  const ctx=c.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  ctx.translate(W/2,H/2); ctx.scale(CAM.z,CAM.z); ctx.translate(-W/2-CAM.x,-H/2-CAM.y);
+  ctx.font='500 13px Archivo, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const cap=focusI>=0?CAPS[focusI]:null, act=cap?cap.s:-1;
+
+  /* rail */
+  /* rail sits BELOW the boxes; at +30 it cut straight through them */
+  const RO=46, a=stageP(0), b=stageP(5);
+  ctx.beginPath(); ctx.moveTo(a.x-104,a.y+RO); ctx.lineTo(b.x+104,b.y+RO);
+  ctx.strokeStyle='rgba(22,24,28,.14)'; ctx.lineWidth=1; ctx.stroke();
+  if(act>=0){ const e=stageP(act);
+    ctx.beginPath(); ctx.moveTo(a.x-104,a.y+RO); ctx.lineTo(e.x,e.y+RO);
+    ctx.strokeStyle='#35a877'; ctx.lineWidth=1.5; ctx.stroke(); }
+
+  /* capability field */
+  CAPS.forEach((cc,i)=>{
+    const on=i===focusI;
+    /* width follows the measured label — fixed 132px broke the outline
+       on "Requirements graph" and "Artifact registry" */
+    cc.w=Math.max(126,ctx.measureText(cc.t).width+78); cc.h=46;
+    iso(ctx,cc.x,cc.y,cc.w,cc.h, on?'#1c5f9e':'rgba(22,24,28,.16)',
+        on?'rgba(28,95,158,.06)':'#fbfaf8', on?1.4:1);
+    ctx.fillStyle=on?'#1c5f9e':'rgba(22,24,28,.42)';
+    ctx.fillText(cc.t,cc.x,cc.y);
+  });
+
+  /* connector */
+  if(cap){ const s=stageP(cap.s);
+    ctx.beginPath(); ctx.moveTo(s.x,s.y+30); ctx.lineTo(cap.x,cap.y-cap.h/2);
+    ctx.strokeStyle='#1c5f9e'; ctx.lineWidth=1.25; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]); }
+
+  /* stages */
+  for(let i=STAGES.length-1;i>=0;i--){
+    const p=stageP(i), live=i===act, done=act>=0&&i<act;
+    const st=live?'#1c5f9e':done?'#1f7a55':'rgba(22,24,28,.34)';
+    const fl=live?'rgba(28,95,158,.08)':done?'rgba(31,122,85,.07)':'#fbfaf8';
+    isoBox(ctx,p.x,p.y,KW*1.6,KH*1.6,live?16:11,st,fl);
+    ctx.fillStyle=live?'#1c5f9e':done?'#1f7a55':'#16181c';
+    ctx.fillText(STAGES[i],p.x,p.y-(live?16:11));
+  }
+  ctx.restore();
+}
+function camFor(i){
+  if(i<0) return {x:0,y:0,z:1};
+  const cap=CAPS[i], s=stageP(cap.s);
+  return {x:(s.x+cap.x)/2-W/2, y:(s.y+cap.y)/2-H/2, z:1.45};
+}
+function setFocus(i){
+  if(i===focusI) return; focusI=i;
+  const m=document.getElementById('map');
+  const d=i>=0?CAPS[i]:null;
+  const T=document.getElementById('mapTitle'), B=document.getElementById('mapBody'), M=document.getElementById('mapMeta');
+  if(T){ m.classList.remove('is-in'); void m.offsetWidth;
+    T.textContent=d?d.t:'The delivery loop';
+    B.textContent=d?d.b:'Brief to production, with a verifiable handoff at every boundary.';
+    M.textContent=d?('Attaches to '+STAGES[d.s]):'Six stages';
+    m.classList.add('is-in'); }
+  document.querySelectorAll('.map__key').forEach((el,n)=>el.classList.toggle('on',n===i));
+  const t=camFor(i);
+  if(RM){ Object.assign(CAM,t); drawMap(); return; }
+  const t0=performance.now(), x0=CAM.x,y0=CAM.y,z0=CAM.z, D=520;
+  if(mapRAF) cancelAnimationFrame(mapRAF);
+  const f=now=>{ const p=Math.min(1,(now-t0)/D), e=1-Math.pow(1-p,3);
+    CAM.x=x0+(t.x-x0)*e; CAM.y=y0+(t.y-y0)*e; CAM.z=z0+(t.z-z0)*e;
+    drawMap(); if(p<1) mapRAF=requestAnimationFrame(f); };
+  mapRAF=requestAnimationFrame(f);
+}
+function hit(cx,cy){
+  const c=document.getElementById('mapc'), r=c.getBoundingClientRect();
+  const px=(cx-r.left)/r.width*W, py=(cy-r.top)/r.height*H;
+  const wx=(px-W/2)/CAM.z+W/2+CAM.x, wy=(py-H/2)/CAM.z+H/2+CAM.y;
+  let best=-1,bd=1e9;
+  CAPS.forEach((cc,i)=>{ const d=Math.abs(wx-cc.x)/((cc.w||130)/2)+Math.abs(wy-cc.y)/((cc.h||46)/2);
+    if(d<=1.05&&d<bd){best=i;bd=d;} });
+  return best;
+}
+function initMap(){
+  const c=document.getElementById('mapc'), keys=document.getElementById('mapKeys');
+  if(!c) return;
+  if(keys&&!keys.children.length) CAPS.forEach((cc,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='map__key'; b.textContent=cc.t;
+    b.setAttribute('aria-label',cc.t+' — attaches to '+STAGES[cc.s]);
+    ['focus','click','pointerenter'].forEach(ev=>b.addEventListener(ev,()=>setFocus(i)));
+    keys.appendChild(b);
+  });
+  c.addEventListener('pointermove',e=>setFocus(hit(e.clientX,e.clientY)));
+  c.addEventListener('pointerleave',()=>setFocus(-1));
+  c.addEventListener('pointerdown',e=>setFocus(hit(e.clientX,e.clientY)));
+  drawMap();
+  addEventListener('resize',drawMap,{passive:true});
+}
+
+/* ── boot ───────────────────────────────────────────────────── */
+function boot(){
+  digest(); initMap();
+  const n=document.getElementById('nav');
+  if(n){ const on=()=>n.classList.toggle('is-stuck',scrollY>8);
+    addEventListener('scroll',on,{passive:true}); on(); }
+
+  const io=new IntersectionObserver((es,o)=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('play');
+    const k=e.target.dataset.seq; if(k&&SEQ[k]) SEQ[k](e.target);
+    o.unobserve(e.target);
+  }),{threshold:.25,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('[data-seq]').forEach(el=>io.observe(el));
+}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',boot):boot();
+</script>
+</body>
+</html>
