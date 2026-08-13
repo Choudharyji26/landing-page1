@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pramaan — build software with agents, ship it with proof</title>
+<meta name="description" content="Identity, banking, compute and distribution as governed primitives. One bearer token, one credit balance, and a signed receipt for every call an agent makes.">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='4' fill='%23c0182f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M5.6 12.8V5.2h3.1a2.3 2.3 0 0 1 0 4.6H5.6'/%3E%3Cpath d='M10.1 12.8l2.4-2.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pramaan — build software with agents, ship it with proof">
+<meta property="og:description" content="Agent infrastructure with bounded authority and a receipt for every move.">
+<meta property="og:image" content="assets/og.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400..600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/seq/lg/frame-01.webp" fetchpriority="high">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================================ NAV ================================ -->
+<header class="nav" id="nav" data-over>
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Pramaan, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.15">
+          <rect x=".6" y=".6" width="16.8" height="16.8" rx="4"/>
+          <path d="M5.6 12.6V5.4h3.1a2.2 2.2 0 0 1 0 4.4H5.6"/>
+          <path d="M10.1 12.6l2.4-2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__word">Pramaan</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <span class="pillgroup">
+        <a href="#foundry">Foundry</a>
+        <a href="#loop">Loop</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#trust">Trust model</a>
+      </span>
+      <span class="pillgroup"><a href="#docs">Docs</a></span>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--sm" data-magnetic href="#start">Start a brief <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" id="mobile-menu" hidden>
+    <a href="#foundry">Foundry</a>
+    <a href="#loop">Loop</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#trust">Trust model</a>
+    <a href="#docs">Docs</a>
+    <a class="btn" href="#start">Start a brief</a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ================================ HERO ===============================
+     Cofounder's model: the artwork is the whole hero and everything else on
+     the page stays silent so it can be. Here the artwork is 36 frames of a
+     three-second animation rather than a still.                          -->
+<section class="hero" id="hero-seq">
+  <div class="hero__art">
+    <img class="hero__lqip" alt="" aria-hidden="true"
+         src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xAB4AAEBAQEBAAAAAAAAAAAAAAAGBQQBAwEAAwEAAAAAAAAAAAAAAAAAAQMCBBAAAgAEBAMGBwEAAAAAAAAAAQIAIQMREjEEUWGRQcEFsTIicVKyQiOCgdFiEQABBAIBBQEAAAAAAAAAAAACAwABESExBGESwRNxQf/AABEIABIAIAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AMej7s09VQRVVwCCS323DX6Cd1PveLA0lOnaajKYFgby2llAdLUkRmIYXxAMQMJGXQEieQuIUaasNUhZXGYGEhr7GxAMiOOW0EFPWN1H7n48xkS195l4y6Q0q11Exc9DY7/wxg1XdWjo08WoqshYjCtNLnjL0i5O1+Aj3anXWYKjPIN1v/mDWrFZmJqOb2+GZFrGbBjw6CFHyRV1VuQkksCU11cFJjl4mFdB2sRiawyFzKClPy8vEwnofV79kYV9OIfa9RwPO3M7wdqOxUksSfVMk7rF2vl++2D7+Q/l8ywtFiX/AP/Z">
+    <canvas class="hero__canvas" id="hero-canvas" width="1440" height="810" role="img"
+            aria-label="Pixel-art scene: a developer sits under a red maple in a city park, a laptop open on the grass, its build bar filling as the camera pulls back to reveal the skyline."></canvas>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <!-- the dissolve at the bottom edge is baked into the frames, not masked here -->
+  </div>
+
+  <div class="wrap hero__body">
+    <h1 class="hero__h1">Build software with agents.<br>Ship it with <em>proof.</em></h1>
+
+    <p class="hero__lede">
+      Identity, banking, compute and distribution as governed primitives — one bearer
+      token, one credit balance, and a signed receipt for every call an agent makes.
+    </p>
+
+    <div class="hero__cta">
+      <a class="btn btn--cream btn--lg" data-magnetic href="#start">Start a brief <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn--glass btn--lg" href="#loop">See how it works</a>
+    </div>
+
+    <p class="hero__note">
+      <span class="pip" aria-hidden="true"></span>
+      <span>Private pilot · foundation under active development</span>
+    </p>
+  </div>
+
+  <!-- floating evidence, the way cofounder floats task cards over its scene -->
+  <ul class="chips" aria-label="Live run">
+    <li class="chip" style="--i:0"><span class="pip" aria-hidden="true"></span>Gate passed <b>128/128</b></li>
+    <li class="chip" style="--i:1"><span class="pip pip--accent" aria-hidden="true"></span>Card authorized <b>$248.00</b></li>
+    <li class="chip" style="--i:2"><span class="pip" aria-hidden="true"></span>Receipt signed <b>PRA-042</b></li>
+  </ul>
+
+  <div class="hero__hud" aria-hidden="true">
+    <span class="hero__hud-dot"></span>
+    <span id="seq-status">loading frames</span>
+    <button class="hero__replay" type="button" id="seq-replay" hidden aria-hidden="true" tabindex="-1">replay</button>
+  </div>
+</section>
+
+<!-- =============================== STRIP =============================== -->
+<section class="wrap strip-wrap" aria-label="What the platform guarantees">
+  <div class="strip">
+    <div class="strip__i reveal"><div class="strip__t">One bearer token</div><p class="strip__b">Forty categories behind a single credential.</p></div>
+    <div class="strip__i reveal" data-delay="1"><div class="strip__t">Bounded authority</div><p class="strip__b">Scope and spend declared before the first call.</p></div>
+    <div class="strip__i reveal" data-delay="2"><div class="strip__t">Immutable receipts</div><p class="strip__b">Append-only, signed, verifiable.</p></div>
+    <div class="strip__i reveal" data-delay="3"><div class="strip__t">Proved rollback</div><p class="strip__b">Rehearsed before the deploy, not after.</p></div>
+  </div>
+
+  <div class="marquee" aria-label="Connected services">
+    <div class="marquee__track">
+      <span>Stripe</span><span>Supabase</span><span>Vercel</span><span>QuickBooks</span>
+      <span>Twilio</span><span>GitHub</span><span>Linear</span><span>Postgres</span>
+      <span>Resend</span><span>Plaid</span><span>Slack</span><span>Cloudflare</span>
+      <span>Notion</span><span>HubSpot</span><span>Shopify</span><span>AWS</span>
+    </div>
+  </div>
+  <p class="strip__foot">One signup. Access to every tool an agent needs to run a company.</p>
+</section>
+
+<!-- ============================= STATEMENT ============================= -->
+<section class="sec wrap">
+  <div class="statement">
+    <h2 class="reveal">AI made code faster.<br><span class="dim">It did not make delivery accountable.</span></h2>
+    <div class="statement__body">
+      <p class="lede reveal" data-delay="1">
+        Teams still lose decisions between a brief and a pull request. Agent runs inherit
+        far more authority than the task needed. Tests prove an unknown build. Deployment
+        ends the story before the customer outcome is known.
+      </p>
+      <hr class="rule">
+      <p class="lede reveal" data-delay="2">
+        Pramaan connects those pieces into one traceable lifecycle — while keeping the
+        harness, the model, the cloud and the application architecture replaceable.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOUNDRY ============================== -->
+<section class="sec wrap" id="foundry">
+  <header class="sec__head">
+    <h2 class="reveal">Start at the layer you actually need.</h2>
+    <p class="lede reveal" data-delay="1">Foundry uses Loop. Loop can pull Capabilities. Capabilities also stand alone.</p>
+  </header>
+
+  <div class="entry">
+    <a class="entry__row reveal" href="#start">
+      <div class="entry__id">
+        <div class="entry__name">Pramaan Foundry</div>
+        <div class="entry__state"><span class="pip pip--accent" aria-hidden="true"></span><span class="meta">Managed engagement</span></div>
+      </div>
+      <div class="entry__main">
+        <h3 class="entry__h">Build it with us.</h3>
+        <p class="small">A managed delivery engagement for teams that want the whole path — requirements,
+           journey, architecture, phased build, release and the learning that follows it.</p>
+        <div class="entry__tags"><span class="tag">Human approvals</span><span class="tag">Outcome ownership</span></div>
+      </div>
+      <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="entry__row reveal" data-delay="1" href="#loop">
+      <div class="entry__id">
+        <div class="entry__name">Pramaan Loop</div>
+        <div class="entry__state"><span class="pip" aria-hidden="true"></span><span class="meta">Lifecycle control</span></div>
+      </div>
+      <div class="entry__main">
+        <h3 class="entry__h">Build it with your team.</h3>
+        <p class="small">The governed lifecycle. Loop turns an approved plan into bounded agent work,
+           exact-SHA evidence, safe releases and observed outcomes.</p>
+        <div class="entry__tags"><span class="tag">Agent execution</span><span class="tag">Release evidence</span></div>
+      </div>
+      <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="entry__row reveal" data-delay="2" href="#capabilities">
+      <div class="entry__id">
+        <div class="entry__name">Pramaan Capabilities</div>
+        <div class="entry__state"><span class="pip pip--warn" aria-hidden="true"></span><span class="meta">Primitives</span></div>
+      </div>
+      <div class="entry__main">
+        <h3 class="entry__h">Use the primitives.</h3>
+        <p class="small">Governed APIs, SDKs and MCP tools — incorporation, cards, inboxes, phone numbers,
+           model routing and compute — with identity, policy, metering and credential custody underneath.</p>
+        <div class="entry__tags"><span class="tag">APIs + SDKs</span><span class="tag">Builder Kit</span></div>
+      </div>
+      <span class="link">Explore <span class="arw" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================================ LOOP ===============================
+     The langfuse construction, measured: keycaps on a saturated rail, a
+     ghosted wireframe field around them, hover to attach a capability to a
+     stage. Ours differs where it should — the rail closes into a loop.  -->
+<section class="sec wrap" id="loop">
+  <header class="sec__head">
+    <h2 class="reveal">Definition is part of the build.</h2>
+    <p class="lede reveal" data-delay="1">
+      Every step produces a contract, a decision or a receipt that the next step can verify.
+      Hover a capability to see where it attaches.
+    </p>
+  </header>
+
+  <div class="map reveal" data-delay="1" id="map">
+    <div class="map__stage">
+      <svg class="map__svg" id="map-svg" viewBox="0 0 1040 700" role="group"
+           aria-label="Isometric diagram of six delivery stages on a rail, with ten capabilities attached to them">
+        <!-- geometry is generated in main.js against the measured basis -->
+      </svg>
+    </div>
+
+    <div class="map__cap">
+      <div>
+        <p class="meta" id="map-meta">Six stages</p>
+        <h3 id="map-title">The delivery loop</h3>
+        <p class="lede" id="map-body">Brief to production, with a verifiable handoff at every boundary — and Learn feeding straight back into Define.</p>
+      </div>
+      <a class="btn btn--quiet" href="#trust">Read the trust model <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="map__keys" id="map-keys" role="group" aria-label="Capabilities"></div>
+  </div>
+</section>
+
+<!-- ============================ SCRUBBED CUT =========================== -->
+<section class="scrub" id="scrub" aria-label="The three seconds between brief and shipped">
+  <div class="scrub__sticky">
+    <canvas class="scrub__canvas" id="scrub-canvas" width="1440" height="810" role="img"
+            aria-label="The same three-second scene, scrubbed frame by frame as you scroll: the camera pulls back from the laptop to the full skyline while the build bar completes."></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scrub__vignette" aria-hidden="true"></div>
+
+    <div class="scrub__overlay">
+      <p class="scrub__step" data-step="0"><b>Brief.</b> A sentence of intent, and a budget it may not exceed.</p>
+      <p class="scrub__step" data-step="1"><b>Plan.</b> The work is bounded before an agent is allowed to touch it.</p>
+      <p class="scrub__step" data-step="2"><b>Build.</b> Every tool call is scoped, metered and signed as it happens.</p>
+      <p class="scrub__step" data-step="3"><b>Shipped.</b> A receipt you can verify against the code that went out.</p>
+    </div>
+
+    <div class="scrub__rail" aria-hidden="true">
+      <span class="scrub__rail-fill" id="scrub-fill"></span>
+      <span class="scrub__rail-num mono" id="scrub-num">00 / 35</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CAPABILITIES =========================== -->
+<section class="sec wrap" id="capabilities">
+  <div class="split">
+    <div class="panel reveal" id="wo-panel">
+      <div class="panel__bar">
+        <span class="pip pip--accent" aria-hidden="true"></span>
+        <span class="panel__t">Bounded work order</span>
+        <span class="panel__s" id="wo-status">Active</span>
+      </div>
+      <div class="panel__body">
+        <dl class="kv">
+          <div><dt>Order</dt><dd>WO-4471</dd></div>
+          <div><dt>Scope</dt><dd>services/billing/**</dd></div>
+          <div><dt>Providers</dt><dd>anthropic · github</dd></div>
+        </dl>
+        <hr class="rule rule--dark">
+        <div class="meters">
+          <div>
+            <p class="panel__t">Time</p>
+            <p class="num num--lg"><span id="wo-time">0m</span> <span class="num__cap">/ 45m</span></p>
+            <div class="meter"><i data-w="62"></i></div>
+          </div>
+          <div>
+            <p class="panel__t">Cost</p>
+            <p class="num num--lg"><span id="wo-cost">$0.00</span> <span class="num__cap">/ $12.00</span></p>
+            <div class="meter"><i data-w="35"></i></div>
+          </div>
+        </div>
+        <hr class="rule rule--dark">
+        <p class="panel__t">Activity</p>
+        <div class="wo-log" id="wo-log"></div>
+      </div>
+    </div>
+
+    <div class="split__copy">
+      <h2 class="reveal">Isolated workers, not the trust kernel.</h2>
+      <p class="lede reveal" data-delay="1">
+        A worker checks out the exact code, runs the chosen harness and skills, proposes a
+        patch, executes gates and returns receipts. The kernel governs authority, identity,
+        metering and evidence — it does not write application code.
+      </p>
+      <hr class="rule">
+      <p class="small reveal" data-delay="2">
+        Workers run in Pramaan infrastructure or in a customer-controlled environment.
+        The protocol stays the same.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="sub-head reveal">Every primitive an agent needs to run a company.</h3>
+  <div class="prims">
+    <article class="prim reveal" data-tilt><h4>Companies &amp; identity</h4><p>Hosted KYC and KYB, end-to-end US LLC formation, NAICS codes and formation documents.</p></article>
+    <article class="prim reveal" data-delay="1" data-tilt><h4>Banking &amp; payments</h4><p>Managed virtual cards and prepaid cards with hard caps enforced at authorization.</p></article>
+    <article class="prim reveal" data-delay="2" data-tilt><h4>Agent cloud</h4><p>Postgres with auth, object storage, realtime and edge functions — one project per agent.</p></article>
+    <article class="prim reveal" data-tilt><h4>Hosting &amp; compute</h4><p>Fullstack apps, serverless functions and GPU workloads on sandboxed runtimes.</p></article>
+    <article class="prim reveal" data-delay="1" data-tilt><h4>Model routing</h4><p>Three hundred models through one router, with fallbacks and exact-cost metering.</p></article>
+    <article class="prim reveal" data-delay="2" data-tilt><h4>Email, phone &amp; SMS</h4><p>Custom-domain inboxes, a real US number and 10DLC registration handled for you.</p></article>
+    <article class="prim reveal" data-tilt><h4>Search &amp; research</h4><p>Live web search, URL extraction and multi-source deep research that cites its sources.</p></article>
+    <article class="prim reveal" data-delay="1" data-tilt><h4>Social &amp; distribution</h4><p>Connect accounts, publish across ten platforms and track what each post returned.</p></article>
+    <article class="prim reveal" data-delay="2" data-tilt><h4>Mobile devices</h4><p>Cloud Android and iOS devices driven in natural language, streamed and recorded.</p></article>
+  </div>
+</section>
+
+<!-- =============================== TRUST =============================== -->
+<section class="sec wrap" id="trust">
+  <header class="sec__head">
+    <h2 class="reveal">Proof is not a PDF generated at the end.</h2>
+    <p class="lede reveal" data-delay="1">
+      It is the shape of the system: exact identities, append-only records, constrained
+      effects and verifiable postconditions.
+    </p>
+  </header>
+
+  <div class="duo">
+    <div class="panel reveal" id="gate-panel">
+      <div class="panel__bar">
+        <span class="pip" aria-hidden="true"></span>
+        <span class="panel__t">Gate run · PRA-042</span>
+        <span class="panel__s" id="gate-status">running…</span>
+      </div>
+      <div class="panel__body">
+        <div class="gate" data-ok><span class="gate__n">Unit suite</span><span class="gate__v">128/128</span><span class="gate__d">2.1s</span></div>
+        <div class="gate" data-ok><span class="gate__n">Integration</span><span class="gate__v">34/34</span><span class="gate__d">18.4s</span></div>
+        <div class="gate" data-ok><span class="gate__n">Policy scan</span><span class="gate__v">0 findings</span><span class="gate__d">0.9s</span></div>
+        <div class="gate" data-warn><span class="gate__n">Perf budget</span><span class="gate__v gate__v--warn">+3% p95</span><span class="gate__d">review</span></div>
+        <div class="gate" data-ok><span class="gate__n">Rollback rehearsal</span><span class="gate__v">proved</span><span class="gate__d">4.2s</span></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" data-delay="1" id="ledger-panel">
+      <div class="panel__bar">
+        <span class="pip pip--accent" aria-hidden="true"></span>
+        <span class="panel__t">Run ledger</span>
+        <span class="panel__s">provider receipts</span>
+      </div>
+      <div class="panel__body">
+        <table class="ledger">
+          <thead><tr><th scope="col">Provider</th><th scope="col">Units</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><td class="dim">anthropic</td><td class="dim n">412k tok</td><td class="n" data-to="3.11">$0.00</td></tr>
+            <tr><td class="dim">github actions</td><td class="dim n">6.2 min</td><td class="n" data-to="0.42">$0.00</td></tr>
+            <tr><td class="dim">registry pull</td><td class="dim n">1.8 GB</td><td class="n" data-to="0.31">$0.00</td></tr>
+            <tr><td class="dim">canary window</td><td class="dim n">11 min</td><td class="n" data-to="0.34">$0.00</td></tr>
+            <tr class="total"><td>Run PRA-042</td><td class="dim n">cap $12.00</td><td class="n" data-to="4.18">$0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="receipt-block">
+    <h3 class="sub-head reveal">What the receipt contains</h3>
+    <p class="lede reveal" data-delay="1">
+      Postconditions a Pramaan receipt makes verifiable — fields you can check, not claims in a report.
+    </p>
+
+    <dl class="fields">
+      <div class="reveal"><dt>Subject digest</dt><dd>The content hash of the artefact that ran, not the tag that pointed at it.</dd></div>
+      <div class="reveal" data-delay="1"><dt>Authority grant</dt><dd>The scope, the spend ceiling and the expiry the run was issued under.</dd></div>
+      <div class="reveal" data-delay="2"><dt>Gate outcomes</dt><dd>Every check, its result, its duration and who waived it if anyone did.</dd></div>
+      <div class="reveal"><dt>Provider ledger</dt><dd>Units and amounts per provider, reconciled against the cap.</dd></div>
+      <div class="reveal" data-delay="1"><dt>Rollback proof</dt><dd>The rehearsal that ran before the deploy, and how long it took.</dd></div>
+      <div class="reveal" data-delay="2"><dt>Approval chain</dt><dd>Named humans, in order, with the moment each of them signed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- =============================== START =============================== -->
+<section class="wrap" id="start">
+  <div class="cta">
+    <h2 class="reveal">Bring the objective.<br>Leave with a buildable brief.</h2>
+    <p class="lede reveal" data-delay="1">
+      A short structured conversation that ends in requirements, acceptance criteria and a phased plan.
+    </p>
+    <div class="cta__b reveal" data-delay="2">
+      <a class="btn btn--cream btn--lg" data-magnetic href="#docs">Shape a brief <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn--glass btn--lg" href="#trust">Read the trust model</a>
+    </div>
+    <div class="cta__prompt reveal" data-delay="3">
+      <code id="setup-prompt">npx pramaan init --with identity,cards,compute</code>
+      <button class="cta__copy" type="button" data-copy="#setup-prompt"><span class="prompt-copy__label">Copy</span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =============================== FOOTER ============================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__g">
+      <div class="foot__brand">
+        <span class="brand__word">Pramaan</span>
+        <p>प्रमाण — <i>proof.</i> Agent infrastructure that can show its work.</p>
+      </div>
+      <nav aria-label="Platform">
+        <h4>Platform</h4>
+        <a href="#foundry">Foundry</a><a href="#loop">Loop</a><a href="#capabilities">Capabilities</a><a href="#trust">Trust model</a>
+      </nav>
+      <nav aria-label="Developers">
+        <h4>Developers</h4>
+        <a href="#docs">Docs</a><a href="#docs">CLI reference</a><a href="#docs">SDK</a><a href="#docs">Primitives</a>
+      </nav>
+      <nav aria-label="Company">
+        <h4>Company</h4>
+        <a href="#docs">Lab</a><a href="#docs">Changelog</a><a href="#docs">Security</a><a href="#docs">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Pramaan Labs</span>
+      <span class="mono">hero · 36 frames · 12fps · 3.00s</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js" type="module"></script>
+</body>
+</html>
